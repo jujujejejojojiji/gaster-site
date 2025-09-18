@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-gaster-darker text-white font-sans;
+  }
+}
+
+@layer components {
+  .glow-effect {
+    box-shadow: 0 0 20px rgba(244, 208, 63, 0.3);
+  }
+  
+  .text-glow {
+    text-shadow: 0 0 10px rgba(244, 208, 63, 0.5);
+  }
+  
+  .gradient-text {
+    background: linear-gradient(135deg, #F4D03F 0%, #F7DC6F 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .gas-cloud {
+    background: radial-gradient(circle, rgba(244, 208, 63, 0.1) 0%, rgba(244, 208, 63, 0.05) 50%, transparent 100%);
+    border-radius: 50%;
+    animation: float-gas 8s ease-in-out infinite;
+  }
+  
+  .fart-bubble {
+    background: radial-gradient(circle, rgba(244, 208, 63, 0.15) 0%, rgba(244, 208, 63, 0.08) 40%, transparent 70%);
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    animation: bubble-float 6s ease-in-out infinite;
+  }
+  
+  @keyframes float-gas {
+    0%, 100% { 
+      transform: translateY(0px) translateX(0px) scale(1);
+      opacity: 0.1;
+    }
+    25% { 
+      transform: translateY(-30px) translateX(10px) scale(1.1);
+      opacity: 0.15;
+    }
+    50% { 
+      transform: translateY(-20px) translateX(-15px) scale(0.9);
+      opacity: 0.2;
+    }
+    75% { 
+      transform: translateY(-40px) translateX(5px) scale(1.05);
+      opacity: 0.12;
+    }
+  }
+  
+  @keyframes bubble-float {
+    0%, 100% { 
+      transform: translateY(0px) rotate(0deg) scale(1);
+      opacity: 0.08;
+    }
+    33% { 
+      transform: translateY(-25px) rotate(120deg) scale(1.2);
+      opacity: 0.12;
+    }
+    66% { 
+      transform: translateY(-15px) rotate(240deg) scale(0.8);
+      opacity: 0.15;
+    }
+  }
+}
